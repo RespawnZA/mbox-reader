@@ -24,6 +24,7 @@
 
   function source() {
     if (params.get("src") === "amo") return "directory";
+    if (params.get("src") === "ads") return "ads";
     var ref = document.referrer;
     if (!ref) return "direct";
     var host;
