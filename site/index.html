@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBOX viewer online: open, search, save emails as PDF (free)</title>
+<meta name="description" content="Open an MBOX file (like a Gmail Takeout export) in your browser, search it, and save up to 1,000 emails as one PDF. Free. Nothing is uploaded.">
+<link rel="stylesheet" href="/css/site.css">
+<!--it:script-->
+</head>
+<body>
+<nav class="site-nav"><div class="wrap">
+<a href="/">MBOX viewer</a>
+<a href="/open-mbox-file-on-mac">Open an MBOX file on a Mac</a>
+<a href="/google-takeout-mbox-viewer">Google Takeout MBOX viewer</a>
+<a href="/mbox-to-pdf-free">MBOX to PDF, free</a>
+</div></nav>
+<main class="wrap">
+<h1>MBOX viewer online: open it, search it, save emails as PDF</h1>
+<p class="lede">Drop an MBOX file, such as a Gmail Takeout export. Read the emails, search them, filter by label and date, save single emails as EML, or save up to 1,000 emails at a time as one PDF. Free. Your file is read by your browser and is not sent to us.</p>
+
+<noscript><p class="status bad">This tool needs JavaScript, because it does all the work in your browser.</p></noscript>
+
+<section id="tool" aria-label="MBOX viewer">
+<div class="drop" id="drop">
+<p><strong>Drop your MBOX file here</strong></p>
+<p><label class="pick-file">Choose a file<input type="file" id="file"></label></p>
+<p class="small">One file at a time. A .zip from Google Takeout must be unzipped first; drop the .mbox file inside it.</p>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="progress" hidden>
+<progress id="bar" value="0" max="100"></progress>
+<button type="button" id="cancel" hidden>Cancel</button>
+</div>
+
+<div id="viewer" hidden>
+<div class="toolbar">
+<label class="grow">Search sender, recipient, subject<input type="search" id="q" autocomplete="off" placeholder="for example: invoice"></label>
+<label id="label-wrap">Gmail label<select id="label"></select></label>
+<label>From date<input type="date" id="from"></label>
+<label>To date<input type="date" id="to"></label>
+<label>Order<select id="order"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+</div>
+<p class="small"><button type="button" id="text-search">Also search inside the emails</button> Slower on big files: it reads the first 256 KB of text of every email that is not already a match. Dates are in UTC.</p>
+<p id="count" class="small" aria-live="polite"></p>
+<div class="actions">
+<button type="button" id="select-all">Select all shown by the filters (up to 1,000)</button>
+<button type="button" id="clear" disabled>Clear selection</button>
+<button type="button" id="pdf" class="primary" disabled>Save selected as one PDF</button>
+</div>
+<p id="limit-note" class="small" role="status"></p>
+<p class="small">PDF pages are in date order, oldest first, whatever order the list is in.</p>
+<div class="panes">
+<div>
+<ul id="list"></ul>
+<p id="empty" class="small" hidden>No emails match.</p>
+<p><button type="button" id="more" hidden>Show more</button></p>
+</div>
+<article id="reader" aria-live="polite"><p class="small">Pick an email to read it.</p></article>
+</div>
+
+<div class="paid-box" id="paid" hidden>
+<p><strong>Need the whole mailbox, not 1,000 at a time?</strong></p>
+<p><button type="button" id="paid-button" class="primary">Whole mailbox to PDF (one file per label) and every attachment in one ZIP: $9 once</button></p>
+<p class="small">Not on sale yet. Clicking tells you so and charges nothing.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What is free</h2>
+<ul class="tight">
+<li>Open an MBOX file and read every email in it. Gmail labels from Takeout are kept, and you can filter by them.</li>
+<li>Search by sender, recipient, subject, label and date, or inside the text of the emails.</li>
+<li>Save any email as an EML file.</li>
+<li>Save any selection of up to 1,000 emails as one PDF. Each email starts on a new page with its sender, recipients, date, labels and the names of its attachments. No watermark.</li>
+</ul>
+<h2>What it does not do</h2>
+<ul class="tight">
+<li>The PDF holds the text of each email, not its pictures or layout. An email that is only HTML is converted to plain text. No remote pictures are ever loaded.</li>
+<li>The PDF font covers Latin, Greek and Cyrillic text and many symbols. Chinese, Japanese, Korean, Arabic and Hebrew text prints as question marks.</li>
+<li>Attachments are listed, not saved one by one. Saving an email as EML keeps them inside it.</li>
+<li>An email longer than 40 PDF pages is cut there, with a note. The EML has all of it.</li>
+<li>No CSV, PST or other formats.</li>
+</ul>
+<h2>How big a file</h2>
+<p>Tested with made-up mailboxes (never real people's mail), in Chrome on Linux with the whole browser held to 2 GB of memory:</p>
+<ul class="tight">
+<li>200 emails, 0.3 MB: read in under a second.</li>
+<li>20,000 emails, 283 MB: read in about 2 seconds.</li>
+<li>40,000 emails, 6.0 GB (5,997,790,505 bytes), 400 of them with 15 MB attachments: read in about 30 seconds.</li>
+</ul>
+<p>In each case search, the label and date filters, reading an email, saving an EML and saving a 1,000-email PDF worked. The file is read in 8 MB slices, so it does not have to fit in memory, and the page's script memory stayed under 30 MB. One email of 120 MB opened (the first 16 MB is shown) and saved as EML whole. Bigger files should work the same way but are not tested. Other browsers than Chrome are not tested either.</p>
+
+<h2>Your file stays on your computer</h2>
+<p>The page reads the file in slices with your browser, and builds the PDF in the same tab. All the code and fonts are served from this site, and nothing is loaded from anywhere else while you work. The page does tell our counter that a page was viewed and whether a file was opened or could not be read, with the kind of site you came from. It never sends file names, sizes, email text or addresses. You can check this in your browser's network panel.</p>
+
+<h2 id="how-it-compares">How it compares</h2>
+<p class="small">Each line is what the seller's own page said on 2026-12-20, read for this table. Prices and limits change, so check the link.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tool</th><th>Runs</th><th>Saving emails to PDF</th><th>Price as listed</th></tr></thead>
+<tbody>
+<tr><td>This tool</td><td>In your browser tab</td><td>Free, up to 1,000 emails per PDF</td><td>$0</td></tr>
+<tr><td><a href="https://mboxconvert.com/mbox-to-pdf/" rel="nofollow noopener">mboxconvert.com</a></td><td>In the browser; says the file never leaves your device</td><td>Needs a licence. Viewing and CSV export are free</td><td>$9.99 for 90 days, or $19.99 for good</td></tr>
+<tr><td><a href="https://readmbox.com/" rel="nofollow noopener">readmbox.com</a></td><td>In the browser; says nothing is uploaded</td><td>Reading and exporting one message are free. Bulk export, including PDF, is in the unlock</td><td>$29 once (shown as reduced from $49, "limited time")</td></tr>
+<tr><td><a href="https://www.systoolsgroup.com/mbox-viewer.html" rel="nofollow noopener">SysTools MBOX Viewer</a></td><td>Windows program, plus an online viewer</td><td>The free version previews emails. Export to PDF and other formats is in the paid versions</td><td>Free, $69 or $129 tiers listed</td></tr>
+<tr><td><a href="https://www.coolutils.com/online/MBOX-to-PDF" rel="nofollow noopener">CoolUtils online MBOX to PDF</a></td><td>You upload the file to their server</td><td>Converts the first 100 emails. For a whole mailbox they point to their Windows program</td><td>Free online; <a href="https://www.coolutils.com/TotalMailConverter" rel="nofollow noopener">Total Mail Converter</a> $59.90 once</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Where they do more: mboxconvert.com saves attachments one by one for free and exports a CSV list, and readmbox.com can also write PST files. This tool does neither. We are not affiliated with any of them.</p>
+
+<h2>Guides</h2>
+<ul class="tight">
+<li><a href="/open-mbox-file-on-mac">How to open an MBOX file on a Mac</a></li>
+<li><a href="/google-takeout-mbox-viewer">How to read a Google Takeout MBOX file</a></li>
+<li><a href="/mbox-to-pdf-free">How to convert MBOX to PDF for free</a></li>
+</ul>
+</section>
+</main>
+<!--it:footer-->
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

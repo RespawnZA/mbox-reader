@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a Google Takeout MBOX file (Gmail export)</title>
+<meta name="description" content="How to export Gmail with Google Takeout and read the MBOX file with its labels, free in your browser. Nothing is uploaded.">
+<link rel="stylesheet" href="/css/site.css">
+<!--it:script-->
+</head>
+<body>
+<nav class="site-nav"><div class="wrap">
+<a href="/">MBOX viewer</a>
+<a href="/open-mbox-file-on-mac">Open an MBOX file on a Mac</a>
+<a href="/google-takeout-mbox-viewer">Google Takeout MBOX viewer</a>
+<a href="/mbox-to-pdf-free">MBOX to PDF, free</a>
+</div></nav>
+<main class="wrap">
+<h1>How to read a Google Takeout MBOX file</h1>
+<p class="lede">Google Takeout lets you download a copy of your Gmail as an MBOX file. This is how to get it and how to read it.</p>
+
+<h2>Get the file from Google Takeout</h2>
+<ol>
+<li>Go to takeout.google.com and sign in.</li>
+<li>Click "Deselect all", then tick only Mail. The button under Mail lets you take just some labels instead of everything.</li>
+<li>Click Next step, choose a one-time export and the .zip file type, then Create export.</li>
+<li>Google emails you a link when the export is ready. For a large mailbox that can take hours or longer, and the zip may come in several parts.</li>
+<li>Download it and unzip it. Inside is a Mail folder with one or more .mbox files. The file for the whole mailbox is usually called "All mail Including Spam and Trash.mbox".</li>
+</ol>
+
+<h2>What is in the file</h2>
+<p>Each email is stored with its original text and attachments. Gmail also adds a header called X-Gmail-Labels to each one, listing the labels it had in Gmail, such as Inbox, Sent or one you made. The viewer on this site reads that header, so you can filter by label.</p>
+
+<h2>Read it in your browser</h2>
+<p>Drop the .mbox file on the <a href="/">MBOX viewer</a>. It reads big files in slices, so a file of many gigabytes does not have to fit in memory. The file stays on your computer. Nothing is uploaded and you need no account. You can then:</p>
+<ul class="tight">
+<li>search by sender, recipient or subject, or inside the text;</li>
+<li>filter by Gmail label and by date;</li>
+<li>read any email, and save it as an EML file;</li>
+<li>select up to 1,000 emails and save them as one PDF.</li>
+</ul>
+<p><a class="cta" href="/">Open the MBOX viewer</a></p>
+
+<h2>Other ways</h2>
+<p>You can import the MBOX file into Thunderbird with its ImportExportTools NG add-on, or into Apple Mail on a Mac (File, then Import Mailboxes). Both copy the emails into a mail program, which is useful if you want to keep them there.</p>
+<p class="small">Not affiliated with Google. Gmail and Google Takeout are Google's names. They appear here only to say which file this tool reads.</p>
+</main>
+<!--it:footer-->
+</body>
+</html>

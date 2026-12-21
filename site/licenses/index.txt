@@ -1,0 +1,6 @@
+Third-party files served by this site. Nothing is loaded from any other address.
+
+postal-mime 4.2.1 (MIT-0): /vendor/postal-mime/  licence: postal-mime-MIT-0.txt
+pdf-lib 1.17.1 (MIT): /vendor/pdf-lib.min.js  licence: pdf-lib-MIT.txt
+@pdf-lib/fontkit 1.1.1 (MIT, bundles its own MIT/BSD dependencies): /vendor/fontkit.umd.min.js  licence: pdf-lib-fontkit-MIT.txt
+DejaVu Sans and DejaVu Sans Bold (Bitstream Vera licence, free to use and redistribute): /fonts/  licence: dejavu-fonts.txt
